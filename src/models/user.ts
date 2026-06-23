@@ -1,11 +1,12 @@
+import "dotenv/config";
+import { Pool } from 'pg';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 
-if (!process.env['DATABASE_URL']) {
-  throw new Error('DATABASE_URL is not set');
-}
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const adapter = new PrismaPg(pool);
+const prisma = new PrismaClient({ adapter });
 
-const prisma = new PrismaClient({
-  accelerateUrl: process.env['DATABASE_URL'],
-});
+export default prisma;
 
-export default prisma.user;
+// TODO: pedirle a Claude que me explique que fue todo lo que hizo aqui
