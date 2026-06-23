@@ -1,7 +1,5 @@
-import dotenv from "dotenv";
-dotenv.config();
 import express from "express";
-import authRoutes from "./routes/authRoutes.ts";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 

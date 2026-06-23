@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import { hashPassword } from '../services/password.services.ts';
-import prisma from '../models/user.ts';
-import { generateToken } from '../services/auth.service.ts';
+import { hashPassword } from '../services/password.services.js';
+import prisma from '../models/user.js';
+import { generateToken } from '../services/auth.service.js';
 
 export const register = async (req: Request, res: Response): Promise<void> => {
   const { email, password } = req.body
